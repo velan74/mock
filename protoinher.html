@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Function Constructor Inheritance</title>
+</head>
+<body>
+  <h1>Function Constructor</h1>
+
+  <script>
+    // Parent constructor
+    function person(name, gender, age) {
+      this.name = name;
+      this.gender = gender;
+      this.age = age;
+    }
+
+    // Method in parent prototype
+    person.prototype.velan = function() {
+    //   console.log(`(Parent) Hello ${this.name}, your gender is ${this.gender}, your age is ${this.age}, and your marks are ${this.marks}`);
+    console.log(this)
+    };
+
+    // Child constructor
+    function student(name, gender, age, marks) {
+      person.call(this, name, gender, age); // Inherit properties
+      this.marks = marks;
+    }
+
+    // Inherit methods from person
+    student.prototype = Object.create(person.prototype);
+
+    // Add a new method or override existing one
+    // student.prototype.velan = function() {
+    //   console.log(`(Student) Hello ${this.name}, your marks are ${this.marks}, your age is ${this.age}, and your gender is ${this.gender}`);
+    // };
+
+    // Create a student object
+    const student1 = new student("Velan", "male", 20, 56);
+
+    // Call the method
+    student1.velan();  // Uses the student version of velan()
+
+    
+  </script>
+</body>
+</html>

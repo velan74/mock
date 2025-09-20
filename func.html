@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Function Constructor</h1>
+    <script>
+        function greet(hello,bye){
+            console.log("h1"+bye)
+            console.log("h1"+hello)
+        }
+        greet("k","j")
+
+        //this keyword in function constructor
+        function hello(name){
+            this.kname=name
+        }
+        const person = new hello("jack")
+        console.log(person.kname)
+
+
+        //example 
+
+function student(name,marks,age){
+    this.name=name
+    this.marks=marks
+    this.age=age
+}
+const student1 = new student();
+student1.name="velan"
+student1.marks=56
+student1.age=20
+console.log("student1:",student1)
+
+const student2 = new student();
+student2.name="velan"
+student2.marks=56
+student2.age=20
+console.log(student2)
+
+    </script>
+</body>
+</html>

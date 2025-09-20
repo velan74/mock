@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Function Constructor</h1>
+    <script>
+     
+
+        //example 
+
+function person(name,marks,age){
+    this.name=name
+    this.marks=marks
+    this.age=age
+}
+
+// create a protoype
+student.prototype.velan=function(){
+    console.log(`hello ${this.name} your marks is ${this.marks} your age : ${this.age}`)
+}
+
+const student1 = new student("velan",56,20);
+const student2 = new student();
+
+student1.velan()
+    </script>
+</body>
+</html>
